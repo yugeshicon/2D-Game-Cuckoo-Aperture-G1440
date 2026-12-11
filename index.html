@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="G1440: Cuckoo Aperture — Pendulum-chime iris-focus platformer set in carved clockmaker attics." />
+  <title>G1440: Cuckoo Aperture</title>
+  <link rel="stylesheet" href="./styles/design-system.css" />
+  <link rel="stylesheet" href="./styles/screens.css" />
+</head>
+<body>
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="app-shell">
+    <!-- Ambient Horological Backdrop -->
+    <div class="ambient-backdrop" aria-hidden="true">
+      <div class="ambient-glow ambient-glow--top"></div>
+      <div class="ambient-glow ambient-glow--bottom"></div>
+      <div class="ambient-gear ambient-gear--left"></div>
+      <div class="ambient-gear ambient-gear--right"></div>
+    </div>
+
+    <!-- =========================================================
+         SCREEN 1: MAIN MENU
+         ========================================================= -->
+    <main id="screen-menu" class="screen screen--active" aria-labelledby="menu-title">
+      <div class="menu-layout">
+        <section class="menu-hero card card--elevated">
+          <div class="brand-badge">
+            <span>G1440</span>
+            <span aria-hidden="true">•</span>
+            <span>Carved Clockmaker Attics</span>
+          </div>
+
+          <div class="aperture-emblem" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="aperture-emblem__svg">
+              <circle cx="60" cy="60" r="54" class="emblem-ring-outer" />
+              <circle cx="60" cy="60" r="42" class="emblem-ring-inner" />
+              <g class="emblem-blades">
+                <path d="M60 18 L86 42 L68 58 Z" />
+                <path d="M102 60 L78 86 L62 68 Z" />
+                <path d="M60 102 L34 78 L52 62 Z" />
+                <path d="M18 60 L42 34 L58 52 Z" />
+              </g>
+              <circle cx="60" cy="60" r="10" class="emblem-core" />
+            </svg>
+          </div>
+
+          <h1 id="menu-title" class="display-title">Cuckoo Aperture</h1>
+          <p class="hero-subtitle">
+            Traverse carved attic rafters, iris-focus shutter blades on pendulum-chime beats,
+            and capture sharp silhouettes before skylight fades or central pressure hits critical redline.
+          </p>
+
+          <div class="player-summary-strip" aria-label="Campaign Progress">
+            <div class="summary-pill">
+              <span class="summary-pill__label">Attics Cleared</span>
+              <span id="summary-cleared" class="summary-pill__value">0 / 3</span>
+            </div>
+            <div class="summary-pill">
+              <span class="summary-pill__label">Total Stars</span>
+              <span id="summary-stars" class="summary-pill__value">0 / 9</span>
+            </div>
+            <div class="summary-pill">
+              <span class="summary-pill__label">Best Score</span>
+              <span id="summary-score" class="summary-pill__value">0</span>
+            </div>
+          </div>
+
+          <nav class="menu-actions" aria-label="Main Navigation">
+            <button id="btn-play-continue" class="btn btn--primary btn--lg" type="button">
+              <span aria-hidden="true">▶</span>
+              <span id="btn-play-continue-label">Begin Apprenticeship (Level 1)</span>
+            </button>
+
+            <div class="menu-actions__row">
+              <button id="btn-nav-levels" class="btn btn--secondary" type="button">
+                <span>Select Level</span>
+              </button>
+              <button id="btn-nav-intro" class="btn btn--secondary" type="button">
+                <span>Attic Briefing</span>
+              </button>
+              <button id="btn-nav-help" class="btn btn--secondary" type="button">
+                <span>How to Play</span>
+              </button>
+            </div>
+          </nav>
+
+          <div class="menu-footer-controls">
+            <button id="btn-menu-sound" class="btn btn--ghost btn--sm" type="button" aria-pressed="false">
+              <span aria-hidden="true">🔊</span>
+              <span id="menu-sound-label">Audio: On</span>
+            </button>
+            <button id="btn-reset-progress" class="btn btn--ghost btn--sm" type="button">
+              <span aria-hidden="true">↺</span>
+              <span>Reset Progress</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         SCREEN 2: GAME INTRODUCTION
+         ========================================================= -->
+    <section id="screen-intro" class="screen" aria-labelledby="intro-title" hidden>
+      <div class="panel-container card card--elevated">
+        <header class="panel-header">
+          <div>
+            <span class="eyebrow">Clockmaker's Briefing</span>
+            <h2 id="intro-title" class="panel-title">The Pendulum-Chime Rigs</h2>
+          </div>
+          <button class="btn btn--ghost btn--sm" type="button" data-nav="menu">← Main Menu</button>
+        </header>
+
+        <div class="intro-grid">
+          <article class="intro-card">
+            <div class="intro-card__badge">01</div>
+            <h3>Iris-Focus the Shutter Blades</h3>
+            <p>
+              Stand near an Aperture Rig and hold <kbd>E</kbd> (or hold <strong>Left-Click</strong> on the stage)
+              to sweep its 6 brass shutter blades. Release when the iris locks inside the glowing
+              <strong>Emerald-Gold Target Ring</strong> to capture a razor-sharp silhouette.
+            </p>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-card__badge">02</div>
+            <h3>Sync With the Master Pendulum</h3>
+            <p>
+              Each time the attic pendulum swings through dead-center, it strikes a <strong>Chime Beat</strong>.
+              Capturing a silhouette on the Chime Beat triggers a <strong>Resonant Chime</strong>: venting
+              −18% pressure and restoring +3.5s of skylight!
+            </p>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-card__badge">03</div>
+            <h3>Respect the Pressure Redline</h3>
+            <p>
+              Forcing shutter blades builds <strong>Central Pressure</strong>. Reaching <strong>100% Redline</strong>
+              trips the boiler in an overload. Release focus to cool naturally, or strike hanging
+              <strong>Chime Bells</strong> (<kbd>Q</kbd> or jump-bump) to vent pressure fast.
+            </p>
+          </article>
+
+          <article class="intro-card">
+            <div class="intro-card__badge">04</div>
+            <h3>Evade Unsynchronized Cuckoo Weights</h3>
+            <p>
+              Beyond the apprentice loft, heavy pinecone weights rattle on chains and drop or swing across
+              rafters on off-beat cycles—blocking routes and spiking pressure on impact.
+            </p>
+          </article>
+        </div>
+
+        <footer class="panel-footer">
+          <button class="btn btn--secondary" type="button" data-nav="levels">Choose Attic Level</button>
+          <button class="btn btn--primary" type="button" data-nav="help">View Controls &amp; Rules →</button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 3: LEVEL SELECTION
+         ========================================================= -->
+    <section id="screen-levels" class="screen" aria-labelledby="levels-title" hidden>
+      <div class="panel-container panel-container--wide card card--elevated">
+        <header class="panel-header">
+          <div>
+            <span class="eyebrow">Three-Stage Progression</span>
+            <h2 id="levels-title" class="panel-title">Select Clockmaker Attic</h2>
+          </div>
+          <div class="panel-header__actions">
+            <span id="levels-progress-chip" class="progress-chip">Unlocked: 1 / 3</span>
+            <button class="btn btn--ghost btn--sm" type="button" data-nav="menu">← Main Menu</button>
+          </div>
+        </header>
+
+        <div id="levels-grid" class="levels-grid" role="list">
+          <!-- Populated dynamically by src/ui.js -->
+        </div>
+
+        <footer class="panel-footer">
+          <p class="muted-note">Complete each attic to unlock the next tier. Replaying cleared stages updates your best score and star rating.</p>
+          <button class="btn btn--secondary btn--sm" type="button" data-nav="help">How to Play</button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 4: INSTRUCTIONS & HELP
+         ========================================================= -->
+    <section id="screen-instructions-wrap" class="sr-only"></section>
+    <section id="screen-help" class="screen" aria-labelledby="help-title" hidden>
+      <div class="panel-container card card--elevated">
+        <header class="panel-header">
+          <div>
+            <span class="eyebrow">Field Manual</span>
+            <h2 id="help-title" class="panel-title">Controls &amp; Aperture Rules</h2>
+          </div>
+          <button id="btn-help-back" class="btn btn--ghost btn--sm" type="button">← Back</button>
+        </header>
+
+        <div class="help-columns">
+          <div class="help-block">
+            <h3>Keyboard &amp; Mouse Controls</h3>
+            <ul class="key-list">
+              <li><span>Move Left / Right</span><span class="key-group"><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd></span></li>
+              <li><span>Jump / Variable Hop</span><span class="key-group"><kbd>W</kbd> / <kbd>↑</kbd> / <kbd>Space</kbd></span></li>
+              <li><span>Drop Through Beam</span><span class="key-group"><kbd>S</kbd> / <kbd>↓</kbd></span></li>
+              <li><span>Iris-Focus Shutter</span><span class="key-group">Hold <kbd>E</kbd>, <kbd>F</kbd>, or <strong>Click</strong></span></li>
+              <li><span>Strike Chime Bell (Vent)</span><span class="key-group"><kbd>Q</kbd> / <kbd>V</kbd> or Jump</span></li>
+              <li><span>Pause / Quick Restart</span><span class="key-group"><kbd>Esc</kbd><kbd>P</kbd> / <kbd>R</kbd></span></li>
+            </ul>
+          </div>
+
+          <div class="help-block">
+            <h3>Win &amp; Loss Conditions</h3>
+            <ol class="manual-steps">
+              <li><strong>Objective:</strong> Capture all Aperture Unit silhouettes before Attic Light drops to 0%.</li>
+              <li><strong>Sweet Spot:</strong> Release Focus inside the glowing Emerald-Gold target ring. Missing builds penalty pressure.</li>
+              <li><strong>Chime Window:</strong> Watch the pulsing Chime pill or bottom pendulum arc for 2× rewards (−18% pressure, +3.5s light).</li>
+              <li><strong>Redline Overload:</strong> Reaching 100% Central Pressure trips the mechanism (Game Over).</li>
+              <li><strong>Cuckoo Weights:</strong> Red/amber chain rattles warn of imminent drops—step clear!</li>
+            </ol>
+          </div>
+        </div>
+
+        <footer class="panel-footer">
+          <button class="btn btn--secondary" type="button" data-nav="menu">Main Menu</button>
+          <button class="btn btn--primary" type="button" data-nav="levels">Choose Level →</button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 5: GAMEPLAY
+         ========================================================= -->
+    <section id="screen-game" class="screen screen--game" aria-label="Gameplay Stage" hidden>
+      <!-- Top HUD -->
+      <header class="hud-bar">
+        <div class="hud-group">
+          <div id="hud-level-badge" class="hud-level-badge">LVL 1</div>
+          <div class="hud-level-meta">
+            <span id="hud-level-name" class="hud-level-name">The Apprentice's Loft</span>
+            <span id="hud-objective-text" class="hud-objective-text">Silhouettes: 0 / 2</span>
+          </div>
+        </div>
+
+        <div class="hud-gauges">
+          <div id="gauge-light-card" class="gauge-card">
+            <div class="gauge-card__header">
+              <span>☀ Skylight</span>
+              <span id="hud-light-val" class="gauge-card__value">100%</span>
+            </div>
+            <div id="hud-light-bar-wrap" class="gauge-track" role="progressbar" aria-label="Attic Light Remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <div id="hud-light-fill" class="gauge-fill gauge-fill--light" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div id="gauge-pressure-card" class="gauge-card">
+            <div class="gauge-card__header">
+              <span>⚙ Pressure</span>
+              <span id="hud-pressure-val" class="gauge-card__value">0%</span>
+            </div>
+            <div id="hud-pressure-bar-wrap" class="gauge-track" role="progressbar" aria-label="Central Pressure Gauge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div id="hud-pressure-fill" class="gauge-fill gauge-fill--pressure" style="width: 0%"></div>
+              <div class="gauge-redline-mark" title="Critical Redline"></div>
+            </div>
+          </div>
+
+          <div id="hud-chime-pill" class="chime-pill">
+            <span class="chime-pill__dot" aria-hidden="true"></span>
+            <div class="chime-pill__text">
+              <span class="chime-pill__label">Pendulum</span>
+              <span id="hud-chime-state" class="chime-pill__state">Swing</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-group">
+          <div class="score-readout">
+            <span class="score-readout__label">Score</span>
+            <span id="hud-score-val" class="score-readout__value">0</span>
+          </div>
+          <button id="btn-hud-sound" class="btn btn--icon" type="button" title="Toggle Audio" aria-label="Mute Audio">🔊</button>
+          <button id="btn-hud-help" class="btn btn--icon" type="button" title="How to Play" aria-label="How to Play">?</button>
+          <button id="btn-hud-restart" class="btn btn--icon" type="button" title="Restart Level (R)" aria-label="Restart Level">↻</button>
+          <button id="btn-hud-pause" class="btn btn--secondary btn--sm" type="button" title="Pause (Esc)">Pause</button>
+        </div>
+      </header>
+
+      <!-- Canvas & Toast -->
+      <div class="stage-wrapper">
+        <canvas id="game-canvas" width="960" height="540" aria-label="Cuckoo Aperture 2D Platformer Canvas"></canvas>
+        <div id="hud-toast" class="hud-toast" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <!-- Bottom Keyboard Strip -->
+      <div class="controls-strip" aria-label="Active Controls">
+        <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> Move</span>
+        <span><kbd>Space</kbd> / <kbd>W</kbd> Jump</span>
+        <span><kbd>S</kbd> Drop</span>
+        <span>Hold <kbd>E</kbd> / <strong>Click</strong> Focus Iris</span>
+        <span><kbd>Q</kbd> Vent Bell</span>
+        <span><kbd>Esc</kbd> Pause</span>
+      </div>
+
+      <!-- Touch Controls for Mobile / Tablet -->
+      <div class="touch-controls" aria-label="On-Screen Touch Controls">
+        <div class="touch-pad">
+          <button id="touch-left" class="touch-btn" type="button" aria-label="Move Left">◀</button>
+          <button id="touch-down" class="touch-btn touch-btn--sm" type="button" aria-label="Drop Down">▼</button>
+          <button id="touch-right" class="touch-btn" type="button" aria-label="Move Right">▶</button>
+        </div>
+        <div class="touch-pad">
+          <button id="touch-vent" class="touch-btn touch-btn--accent" type="button" aria-label="Vent Chime Bell">Bell</button>
+          <button id="touch-focus" class="touch-btn touch-btn--primary" type="button" aria-label="Hold to Iris-Focus">Focus</button>
+          <button id="touch-jump" class="touch-btn touch-btn--jump" type="button" aria-label="Jump">▲</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         OVERLAY 1: PAUSE MODAL
+         ========================================================= -->
+    <div id="overlay-pause" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+      <div class="modal-card card card--elevated">
+        <span class="eyebrow">Clockwork Halted</span>
+        <h2 id="pause-title" class="modal-title">Attic Paused</h2>
+        <p id="pause-level-info" class="modal-desc">Level 1 — The Apprentice's Loft</p>
+        <div class="modal-actions">
+          <button id="btn-pause-resume" class="btn btn--primary" type="button">Resume Attic</button>
+          <button id="btn-pause-restart" class="btn btn--secondary" type="button">Restart Level</button>
+          <button id="btn-pause-help" class="btn btn--secondary" type="button">Controls &amp; Rules</button>
+          <button id="btn-pause-levels" class="btn btn--ghost" type="button">Level Select</button>
+          <button id="btn-pause-menu" class="btn btn--ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         OVERLAY 2: LEVEL COMPLETE MODAL
+         ========================================================= -->
+    <div id="overlay-complete" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="complete-title" hidden>
+      <div class="modal-card modal-card--success card card--elevated">
+        <span class="eyebrow">Aperture Synchronized</span>
+        <h2 id="complete-title" class="modal-title">Level Complete!</h2>
+        <p id="complete-subtitle" class="modal-desc">All silhouettes captured in sharp focus.</p>
+
+        <div id="complete-stars" class="stars-row" aria-label="Star Rating">
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-box__label">Stage Score</span>
+            <span id="complete-score" class="stat-box__value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__label">Skylight Left</span>
+            <span id="complete-light" class="stat-box__value">0%</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__label">Peak Pressure</span>
+            <span id="complete-pressure" class="stat-box__value">0%</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__label">Resonant Chimes</span>
+            <span id="complete-chimes" class="stat-box__value">0</span>
+          </div>
+        </div>
+
+        <div id="complete-unlock-banner" class="unlock-banner" hidden>
+          <span aria-hidden="true">🔓</span>
+          <span id="complete-unlock-text">Level 2 Unlocked!</span>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-complete-next" class="btn btn--primary" type="button">Continue to Level 2 →</button>
+          <button id="btn-complete-replay" class="btn btn--secondary" type="button">Replay Level</button>
+          <button id="btn-complete-levels" class="btn btn--ghost" type="button">Level Select</button>
+          <button id="btn-complete-menu" class="btn btn--ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         OVERLAY 3: GAME OVER MODAL
+         ========================================================= -->
+    <div id="overlay-gameover" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="gameover-title" hidden>
+      <div class="modal-card modal-card--danger card card--elevated">
+        <span id="gameover-reason-tag" class="eyebrow">Central Boiler Trip</span>
+        <h2 id="gameover-title" class="modal-title">Pressure Redline Exceeded!</h2>
+        <p id="gameover-desc" class="modal-desc">The central pressure gauge reached 100%.</p>
+
+        <div class="stats-grid stats-grid--compact">
+          <div class="stat-box">
+            <span class="stat-box__label">Silhouettes</span>
+            <span id="gameover-captured" class="stat-box__value">0 / 2</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__label">Skylight</span>
+            <span id="gameover-light" class="stat-box__value">0%</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__label">Pressure</span>
+            <span id="gameover-pressure" class="stat-box__value">100%</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-gameover-retry" class="btn btn--primary" type="button">↺ Retry Attic</button>
+          <button id="btn-gameover-levels" class="btn btn--secondary" type="button">Level Select</button>
+          <button id="btn-gameover-menu" class="btn btn--ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         OVERLAY 4: FINAL VICTORY MODAL (AFTER LEVEL 3)
+         ========================================================= -->
+    <div id="overlay-victory" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
+      <div class="modal-card modal-card--victory card card--elevated">
+        <span class="eyebrow">Master of Carved Attics</span>
+        <h2 id="victory-title" class="modal-title">Grand Horologist Victory!</h2>
+        <p class="modal-desc">
+          You synchronized all three clockmaker attics, locked every sharp silhouette,
+          and tamed the unsynchronized cuckoo weights!
+        </p>
+
+        <div id="victory-stars" class="stars-row stars-row--lg" aria-label="Final Stage Star Rating">
+          <span class="star">★</span>
+          <span class="star">★</span>
+          <span class="star">★</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-box__label">Level 3 Score</span>
+            <span id="victory-stage-score" class="stat-box__value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__label">Campaign Total</span>
+            <span id="victory-total-score" class="stat-box__value">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__label">Total Stars</span>
+            <span id="victory-total-stars" class="stat-box__value">0 / 9</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-box__label">Resonant Chimes</span>
+            <span id="victory-chimes" class="stat-box__value">0</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-victory-replay-l3" class="btn btn--primary" type="button">↺ Replay Grand Belfry (Level 3)</button>
+          <button id="btn-victory-levels" class="btn btn--secondary" type="button">Level Select</button>
+          <button id="btn-victory-menu" class="btn btn--ghost" type="button">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Vanilla JS (ES6+) -->
+  <script defer src="./src/audio.js"></script>
+  <script defer src="./src/state.js"></script>
+  <script defer src="./src/levels.js"></script>
+  <script defer src="./src/engine.js"></script>
+  <script defer src="./src/ui.js"></script>
+  <script defer src="./src/main.js"></script>
+</body>
+</html>
